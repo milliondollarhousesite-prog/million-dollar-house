@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Million Dollar House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheeky, playful — a game you join, not a charity you pity
+   IDEA: a construction site where every brick carries a buyer's name and flag
+   PICTURE: a big brick house; laid bricks are named, the next one blinks yellow
+   COLOUR and TYPE: sky blue field, brick red, hard-hat yellow accent; Bowlby One + DM Sans
+   LAYOUT: hero + CTA beside the house, the wall of names, how it works, FAQ, footer */
+:root{color-scheme:light dark;
+--sky:light-dark(#bfe3f5,#0f1c2e);--ink:light-dark(#1d1410,#f6ede4);--soft:light-dark(#4a3a31,#c9b8aa);
+--brick:#c2452d;--brick2:#a83a25;--mortar:light-dark(#efe4d4,#2a2a33);--empty:light-dark(#e3d6c4,#232836);
+--hat:#ffc93c;--card:light-dark(#fffaf3,#18202e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,62px)}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:34em;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--brick);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:16px 28px;border-radius:14px;box-shadow:0 6px 0 var(--brick2);transition:transform .12s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--brick2)}
+.cta:focus-visible{outline:3px solid var(--hat);outline-offset:3px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.house{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18))}
+.tape{background:var(--hat);color:#1d1410;font-weight:700;text-align:center;padding:12px 16px;
+background-image:repeating-linear-gradient(-45deg,transparent 0 18px,rgba(0,0,0,.09) 18px 36px)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.b{background:var(--brick);color:#fff;border-radius:8px;padding:10px 14px;box-shadow:0 4px 0 var(--brick2);display:flex;flex-direction:column;gap:2px}
+.b small{opacity:.8;font-size:13px}
+.b strong{font-size:17px;overflow-wrap:anywhere}
+.b.next{background:transparent;color:var(--ink);border:3px dashed var(--hat);box-shadow:none;text-decoration:none}
+.b.next strong{color:var(--ink)}
+.b.next:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.count{font-size:15px;color:var(--soft);margin:-6px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border-radius:16px;padding:22px}
+.step b{display:block;font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft)}
+.faq{max-width:760px}
+details{background:var(--card);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+summary:focus-visible{outline:3px solid var(--brick);outline-offset:4px;border-radius:6px}
+details p{margin:0 0 16px;color:var(--soft)}
+footer{text-align:center;font-size:14px;color:var(--soft)}
+.final{text-align:center;background:var(--brick);color:#fff}
+.final p{opacity:.9;margin:12px auto 24px;max-width:30em}
+.final .cta{background:var(--hat);color:#1d1410;box-shadow:0 6px 0 #c99a1e}
+@keyframes pulse{50%{opacity:.35}}
+.blink{animation:pulse 1.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}.cta{transition:none}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Put your name on my house.</h1>
+    <p class="lede">I want to get married, and for that I need a house. So I'm building one out of the internet: <strong>$1 buys one brick</strong> with your name and your country's flag on it, on this page, for good. One million bricks to go.</p>
+    <a class="cta" id="cta" href="https://www.paypal.com/ncp/payment/H652V2LYLVQGJ" target="_blank" rel="noopener">🧱 Buy brick #1</a>
+    <p class="note">Secure checkout by PayPal, with PayPal or any card. Type the name for your brick in the note at checkout.</p>
+  </div>
+  <svg class="house" id="house" viewBox="0 0 600 520" role="img" aria-label="A house made of bricks; each laid brick carries a buyer's name"></svg>
+</div></section>
+
+<div class="tape">🚧 Under construction · every brick on this house belongs to a real stranger 🚧</div>
+
+<section class="band"><div class="wrap">
+  <h2>The wall of names</h2>
+  <p class="count" id="count"></p>
+  <div class="wall" id="wall"></div>
+  <p class="note" id="upd"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1. Pay $1</b><p>Through PayPal or any card. More is welcome, but one brick is one brick.</p></div>
+    <div class="step"><b>2. Name it</b><p>Write the name you want on your brick in the note at checkout. A nickname works. Write "anon" to stay anonymous.</p></div>
+    <div class="step"><b>3. Find it</b><p>Your brick appears on the wall with your country's flag within 24 hours. Screenshot it, it's yours.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap faq">
+  <h2>Questions people ask</h2>
+  <details><summary>Is this real?</summary><p>Yes. The money goes to a real person who wants to get married and can't afford a house on his salary. It's half joke, half experiment: how many strangers want their name on a house in a country they've never been to?</p></details>
+  <details><summary>Is this a scam?</summary><p>You pay through PayPal, so you're covered by PayPal's buyer protection. If you feel cheated, open a dispute and get your dollar back. Nothing on this page asks for your card details.</p></details>
+  <details><summary>Is this a charity?</summary><p>No. Nobody is in danger. You're buying a brick with your name on it, nothing more, nothing less.</p></details>
+  <details><summary>What gets shown about me?</summary><p>Only the name you type in the checkout note and your country's flag. No surname unless you write it, no email, nothing else. No note means your first name.</p></details>
+  <details><summary>Can I buy more than one brick?</summary><p>Yes. Pay $5 and you get five bricks with your name. You'll be remembered as a load-bearing wall.</p></details>
+</div></section>
+
+<section class="band final"><div class="wrap">
+  <h2 id="finalTitle">Brick #1 is still free.</h2>
+  <p>Be the first name on the house. It takes 30 seconds and one dollar.</p>
+  <a class="cta" id="cta2" href="https://www.paypal.com/ncp/payment/H652V2LYLVQGJ" target="_blank" rel="noopener">🧱 Claim it</a>
+</div></section>
+
+<footer class="band">Made by an anonymous future groom · Payments handled by PayPal · Not a charity, a house with a guest list</footer>
+
+<script>
+{
+// ===== Add one line per brick when a payment comes in =====
+// name: what they wrote in the note (or first name), flag: country flag emoji
+const BRICKS = [
+  // { name: "Jake", flag: "🇺🇸" },
+];
+const UPDATED = "4 Dec 2026";
+// ==========================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n = BRICKS.length;
+const nextNo = n + 1;
+
+$("cta").textContent = "🧱 Buy brick #" + nextNo.toLocaleString("en-US");
+$("finalTitle").textContent = n === 0 ? "Brick #1 is still free." : "Brick #" + nextNo.toLocaleString("en-US") + " is still free.";
+$("count").textContent = n === 0
+  ? "No bricks laid yet. The first name on this house could be yours."
+  : n.toLocaleString("en-US") + (n === 1 ? " brick" : " bricks") + " laid · " + (1000000 - n).toLocaleString("en-US") + " to go";
+$("upd").textContent = "Wall updated daily · last update " + UPDATED;
+
+const chips = BRICKS.map((b, i) => `<div class="b"><small>Brick #${i + 1}</small><strong>${esc(b.name)} ${esc(b.flag || "")}</strong></div>`);
+chips.push(`<a class="b next" href="https://www.paypal.com/ncp/payment/H652V2LYLVQGJ" target="_blank" rel="noopener"><small>Brick #${nextNo}</small><strong>Your name here</strong></a>`);
+$("wall").innerHTML = chips.join("");
+
+// House: one brick per buyer, filled bottom-up; the next free brick blinks
+const s = $("house");
+const cols = 14, rowsN = 11, bw = 30, bh = 18, gap = 3, x0 = 300 - cols * (bw + gap) / 2, yBase = 490;
+let out = `<rect x="40" y="${yBase}" width="520" height="18" rx="4" fill="#6b8f3a"/>`;
+let k = 0, bricks = "";
+for (let r = 0; r < rowsN; r++) {
+  const y = yBase - (r + 1) * (bh + gap);
+  for (let c = 0; c < cols; c++) {
+    const x = x0 + c * (bw + gap) + (r % 2 ? -8 : 0);
+    const isDoor = c >= 6 && c <= 7 && r < 5;
+    const isWin = (c >= 2 && c <= 3 || c >= 10 && c <= 11) && r >= 5 && r <= 7;
+    if (isDoor || isWin) continue;
+    if (k < n) {
+      bricks += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${k % 3 ? "#c2452d" : "#b23d27"}"><title>Brick #${k + 1}: ${esc(BRICKS[k].name)} ${esc(BRICKS[k].flag || "")}</title></rect>`;
+    } else if (k === n) {
+      bricks += `<rect class="blink" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="#ffc93c"><title>Brick #${k + 1}: free</title></rect>`;
+    } else {
+      bricks += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="var(--empty)" stroke="var(--mortar)" stroke-dasharray="3 3"/>`;
+    }
+    k++;
+  }
+}
+const top = yBase - rowsN * (bh + gap);
+out += `<polygon points="${x0 - 30},${top} 300,${top - 150} ${600 - x0 + 30},${top}" fill="var(--empty)" stroke="#c2452d" stroke-width="4" stroke-dasharray="10 8"/>`;
+out += bricks;
+const dX = x0 + 6 * (bw + gap), dW = 2 * (bw + gap) - gap, dH = 5 * (bh + gap) - gap;
+out += `<rect x="${dX}" y="${yBase - dH - gap}" width="${dW}" height="${dH}" rx="6" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 5"/>`;
+[2, 10].forEach(c => {
+  const wx = x0 + c * (bw + gap), wy = yBase - 8 * (bh + gap);
+  out += `<rect x="${wx}" y="${wy}" width="${2 * (bw + gap) - gap}" height="${3 * (bh + gap) - gap}" rx="4" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 5"/>`;
+});
+out += `<g transform="translate(456,${top - 70})"><rect x="0" y="0" width="124" height="40" rx="6" fill="#ffc93c"/><text x="62" y="26" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="15" fill="#1d1410">${n.toLocaleString("en-US")} laid</text></g>`;
+s.innerHTML = out;
+}
+</script>
+</body>
+</html>
